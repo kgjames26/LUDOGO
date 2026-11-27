@@ -6,6 +6,12 @@ Chaque carte a une image principale, jusqu'à trois captures, une description et
 
 Site statique, **sans étape de build** : Vercel sert directement le dossier `public/` (voir `vercel.json`).
 
+## Mot de passe d'entrée
+
+Au lancement, l'ouverture animée demande le mot de passe (`ludogo`, majuscules acceptées). Il est redemandé à chaque nouveau lancement (onglet ou application rouverts), pas à chaque rechargement.
+Pour le changer : mettre l'empreinte SHA-256 du nouveau mot de passe (en minuscules) dans `HASH`, dans `public/home.js`.
+C'est un verrou d'affichage côté navigateur : il ne protège pas les fichiers du site eux-mêmes.
+
 ## Modifier le catalogue
 
 Tout est dans `public/catalog.js` : nom, version, type, adresse, description, étiquettes et captures de chaque projet.

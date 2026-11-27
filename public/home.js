@@ -55,12 +55,41 @@
     setTimeout(() => { intro.remove(); }, 1400);
     startReveal();
   }
-  if (reduce) { setTimeout(endIntro, 500); }
+  /* ───── Mot de passe d'entrée (demandé à chaque lancement du site) ───── */
+  const KEY = 'ludogo-ok';
+  const HASH = 'f19ba22f4da3d7bca74426fbefdd169843e466a3fde1219d4a9bc7915810a528'; // SHA-256 du mot de passe
+  let unlocked = false;
+  try { unlocked = sessionStorage.getItem(KEY) === HASH; } catch (e) {}
+  const lock = $('#lock'), pwd = $('#pwd'), lockMsg = $('#lockMsg');
+  async function sha256(t) {
+    const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+    return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
+  }
+  if (!unlocked) {
+    document.body.classList.add('locked');
+    lock.hidden = false;
+    setTimeout(() => { if (!finished) try { pwd.focus({ preventScroll: true }); } catch (e) {} }, reduce ? 100 : 2800);
+    lock.addEventListener('click', (e) => e.stopPropagation());
+    lock.addEventListener('submit', async (e) => {
+      e.preventDefault(); goFs();
+      const h = await sha256(pwd.value.trim().toLowerCase());
+      if (h === HASH) {
+        unlocked = true; try { sessionStorage.setItem(KEY, HASH); } catch (err) {}
+        pwd.blur(); document.body.classList.remove('locked'); endIntro();
+      } else {
+        lockMsg.textContent = 'Mot de passe incorrect.';
+        lock.classList.remove('bad'); void lock.offsetWidth; lock.classList.add('bad');
+        pwd.select();
+      }
+    });
+  }
+
+  if (reduce) { if (unlocked) setTimeout(endIntro, 500); }
   else {
     requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('intro-play')));
-    setTimeout(endIntro, 4900);
+    if (unlocked) setTimeout(endIntro, 4900);
   }
-  intro.addEventListener('click', () => { goFs(); endIntro(); });
+  intro.addEventListener('click', () => { goFs(); if (unlocked) endIntro(); else pwd.focus(); });
 
   /* ───── Catalogue ───── */
   const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';

@@ -53,6 +53,20 @@ window.CATALOG = {
       chips: ['PC (clavier) & smartphone', 'Solo', 'Sauvegarde dans le navigateur'],
       shots: ['man-1', 'man-2', 'man-3'],
     },
+    {
+      id: 'renn', name: 'Renn', version: 'v1.3', kind: 'Jeu de programmation 3D',
+      url: 'https://renn-jeu.vercel.app',
+      desc: "Programme Renn, un petit robot de maintenance, pour rallumer les bornes d'énergie de l'Archipel Suspendu. On aligne des cartes (flèches, saut, pince, répétitions, fonctions, conditions, boucles…) et Renn exécute. 10 mondes et 240 niveaux, de 4 à 99 ans, avec un espace parents. Aucune donnée collectée, ni pub ni achat.",
+      chips: ['Smartphone, tablette & PC', 'Dès 4 ans', 'Installable'],
+      shots: ['renn-1', 'renn-2', 'renn-3'],
+    },
+    {
+      id: 'cw', name: 'Continental War', version: 'v1.5.5', kind: 'Stratégie en temps réel',
+      url: 'https://continental-war.vercel.app',
+      desc: "De la pierre taillée au futur proche : fais traverser les époques européennes à ton peuple. Tes villageois prospectent et récoltent, tu développes tes savoirs dans l'ordre réel de l'histoire, tu lèves de grandes armées et tu détruis la base adverse. Solo contre l'ordinateur, écran partagé ou réseau local, sur des cartes générées à chaque partie.",
+      chips: ['Smartphone & tablette en paysage', 'Solo & 2 joueurs', 'Installable'],
+      shots: ['cw-1', 'cw-2'],
+    },
   ],
   apps: [
     {
@@ -89,6 +103,20 @@ window.CATALOG = {
       desc: "Le carnet de la maison : toutes les informations utiles de la maison, au même endroit.",
       chips: ['Smartphone', 'Installable'],
       shots: ['home-1'],
+    },
+    {
+      id: 'syl', name: 'Syllabus DASPA', version: '', kind: 'Préparation de cours de français',
+      url: 'https://syllabusdaspa.vercel.app',
+      desc: "L'assistant de la classe DASPA : préparer ses cours de français à partir des trois volumes de « Le français, pas à pas » (Alpha à B1). Une leçon en 4 étapes jusqu'au PDF prêt à imprimer, des corrigés à projeter au tableau, des fiches pour l'élève en avance ou en rattrapage, et une recherche dans tout le contenu. Rien n'est envoyé à un serveur.",
+      chips: ['Ordinateur & tablette', 'Export PDF', 'Hors ligne'],
+      shots: ['syl-1'],
+    },
+    {
+      id: 'kodex', name: 'Kodex', version: '', kind: 'Base de connaissances (démo)',
+      url: 'https://kodex-weld.vercel.app',
+      desc: "Démonstration d'une base de connaissances pour une équipe de sécurité : retrouver en quelques secondes une unité, un numéro, un code ou une procédure. Recherche qui comprend les abréviations et les fautes de frappe, plan du campus avec itinéraire, procédures à cocher, création de badge. Données fictives — code de démonstration : 2026.",
+      chips: ['Ordinateur & smartphone', 'Démo', 'Installable'],
+      shots: ['kodex-1', 'kodex-2', 'kodex-3'],
     },
   ],
 };

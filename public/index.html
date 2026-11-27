@@ -28,6 +28,14 @@
     <div class="in-logo" id="inLogo" aria-label="Ludogo"></div>
     <div class="in-rule"><i></i></div>
     <div class="in-tag">Éditeur de jeux &amp; d’applications</div>
+    <form class="in-lock" id="lock" autocomplete="off" hidden>
+      <label for="pwd">Mot de passe</label>
+      <div class="in-lock-row">
+        <input id="pwd" type="password" inputmode="text" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="••••••" aria-describedby="lockMsg">
+        <button type="submit" aria-label="Entrer">Entrer</button>
+      </div>
+      <p class="in-lock-msg" id="lockMsg" aria-live="polite"></p>
+    </form>
   </div>
   <div class="in-hint" id="inHint">Touchez pour entrer en plein écran</div>
 </div>
