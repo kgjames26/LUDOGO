@@ -67,6 +67,13 @@ window.CATALOG = {
       chips: ['Smartphone & tablette en paysage', 'Solo & 2 joueurs', 'Installable'],
       shots: ['cw-1', 'cw-2'],
     },
+    {
+      id: 'mh', name: 'Les Carnets du Temps', version: '', kind: "Livre-jeu d'aventures",
+      url: 'https://carnets-du-temps.vercel.app',
+      desc: "Max et sa sœur Lou trouvent au grenier la malle de leur ancêtre Octave, cartographe disparu en 1912. Dix aventures plongent dans des moments où l'Histoire a basculé — Égypte, Pompéi, Florence, Waterloo, Constantinople, les Incas, la Chine, les pirates, le Titanic, Alexandrie — avec une fondation rivale qui veut arriver la première. Des choix qui changent toute la suite, des énigmes et des fiches historiques. Pour les 10-12 ans.",
+      chips: ['Smartphone, tablette & PC', 'Dès 10 ans', 'Installable'],
+      shots: ['mh-1', 'mh-2', 'mh-3'],
+    },
   ],
   apps: [
     {
